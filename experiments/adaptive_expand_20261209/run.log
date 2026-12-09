@@ -1,0 +1,22 @@
+10 50 new 7 elapsed 1.1
+10 100 new 15 elapsed 1.5
+10 150 new 22 elapsed 2.2
+10 200 new 31 elapsed 2.8
+10 250 new 40 elapsed 3.6
+10 300 new 46 elapsed 4.3
+10 350 new 54 elapsed 4.9
+10 400 new 61 elapsed 5.4
+10 450 new 67 elapsed 6.1
+10 500 new 76 elapsed 6.8
+10 {'inputs': 500, 'input_sha256': '1895d1dede95985b5a1503f01628e9c9b68535e0b34cda3376311818ec5cf8d7', 'pairs': 2517, 'prior_cert': 306, 'certified': 382, 'new_cert': 76, 'new_composite': 76, 'new_prime': 0, 'new_pairs': 351, 'false_exclusions': 0, 'stop': {'complete': 76, 'more_than_terminal': 95, 'work_budget': 23}, 'transitions': {'work_budget->complete': 65, 'work_budget->more_than_terminal': 37, 'more_than_terminal->more_than_terminal': 58, 'more_than_terminal->complete': 11, 'work_budget->work_budget': 22, 'more_than_terminal->work_budget': 1}, 'work': 1490085, 'old_work': 4684300, 'strict_checks': 372, 'query_ms': 507.7936750039953, 'prep_ms': 195.16137500613695, 'before': 107457422, 'after': 54244183, 'elapsed_s': 6.752075418999084}
+12 50 new 3 elapsed 4.0
+12 100 new 3 elapsed 8.2
+12 150 new 3 elapsed 12.0
+12 200 new 4 elapsed 16.4
+12 250 new 6 elapsed 20.0
+12 300 new 7 elapsed 23.9
+12 350 new 9 elapsed 28.5
+12 400 new 13 elapsed 32.6
+12 450 new 16 elapsed 37.0
+12 500 new 18 elapsed 40.6
+12 {'inputs': 500, 'input_sha256': '9ff8ef96590c8b681a28dae45a2d0a6514a9509069f6af0eb1499fb5a59d133b', 'pairs': 3166, 'prior_cert': 82, 'certified': 100, 'new_cert': 18, 'new_composite': 15, 'new_prime': 3, 'new_pairs': 25, 'false_exclusions': 0, 'stop': {'more_than_terminal': 364, 'complete': 18, 'work_budget': 36}, 'transitions': {'more_than_terminal->more_than_terminal': 175, 'work_budget->more_than_terminal': 189, 'work_budget->complete': 17, 'work_budget->work_budget': 35, 'more_than_terminal->work_budget': 1, 'more_than_terminal->complete': 1}, 'work': 6976951, 'old_work': 10684242, 'strict_checks': 66, 'query_ms': 2431.690962997891, 'prep_ms': 23349.06480699101, 'before': 15253120539, 'after': 15252773750, 'elapsed_s': 40.628329211000164}
