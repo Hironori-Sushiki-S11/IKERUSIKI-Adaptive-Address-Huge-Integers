@@ -1,0 +1,59 @@
+name: AA 20-digit three-direction reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - AA_three_expand_reproduce.zip
+      - AA_prime_certificates.zip
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract original archives
+        run: |
+          echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  AA_prime_certificates.zip' | sha256sum -c
+          echo '373fc29c3f75efee251d0e7d0b6ac276d96876429cec86c9f5d060969ad06346  AA_three_expand_reproduce.zip' | sha256sum -c
+          unzip -tq AA_prime_certificates.zip
+          unzip -tq AA_three_expand_reproduce.zip
+          mkdir -p extracted evidence
+          unzip -q AA_prime_certificates.zip -d extracted
+          unzip -oq AA_three_expand_reproduce.zip -d extracted
+          cp extracted/aa_three_expand_results.json evidence/archived_audited.json
+      - name: Install dependencies
+        run: |
+          python -m pip install numpy sympy==1.14.0
+          python --version
+          python -m pip freeze
+      - name: Audit original outputs
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          python aa_three_expand_verify.py "$GITHUB_WORKSPACE/evidence/archived_audited.json" | tee ../evidence/archived_audit.log
+          python -c "import json; r=json.load(open('$GITHUB_WORKSPACE/evidence/archived_audited.json')); assert r['arms']['combined']['counts']=={'complete':44,'partial':7,'none':49}"
+      - name: Fresh four-arm reproduction
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          python aa_three_expand.py "$GITHUB_WORKSPACE/extracted/aa20_results.json" "$GITHUB_WORKSPACE/evidence/fresh_results.json" | tee ../evidence/fresh_run.log
+          python aa_three_expand_verify.py "$GITHUB_WORKSPACE/evidence/fresh_results.json" | tee ../evidence/fresh_audit.log
+      - name: Report fresh counts
+        run: |
+          python -c "import json; r=json.load(open('evidence/fresh_results.json')); print({k:{'counts':v['counts'],'seconds':v['ns']/1e9} for k,v in r['arms'].items()})"
+      - name: Publish evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aa-20-digit-three-direction-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
