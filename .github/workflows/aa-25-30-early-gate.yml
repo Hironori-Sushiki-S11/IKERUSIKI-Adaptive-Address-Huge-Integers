@@ -1,0 +1,47 @@
+name: AA 25-30 digit early gate reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - AA_25_30_early_gate_reproduce.zip
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract
+        run: |
+          echo '441949fe75b89672e7655f08b78838b7ece13be36eda73a810545c068b65443a  AA_25_30_early_gate_reproduce.zip' | sha256sum -c
+          unzip -tq AA_25_30_early_gate_reproduce.zip
+          mkdir -p extracted evidence
+          unzip -q AA_25_30_early_gate_reproduce.zip -d extracted
+      - name: Install dependencies
+        run: python -m pip install numpy sympy==1.14.0
+      - name: Audit original outputs
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          python verify_early_gate.py "$PWD/early_gate_results.json" | tee ../evidence/archived_audit.log
+      - name: Fresh reproduction and matched ablation
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          python early_gate_audit.py "$GITHUB_WORKSPACE/evidence/fresh_results.json" | tee ../evidence/fresh_run.log
+          python verify_early_gate.py "$GITHUB_WORKSPACE/evidence/fresh_results.json" | tee ../evidence/fresh_audit.log
+      - name: Publish evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aa-25-30-early-gate-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
