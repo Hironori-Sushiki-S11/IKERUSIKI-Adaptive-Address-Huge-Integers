@@ -1,0 +1,53 @@
+name: AA 20-digit end-to-end reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - AA_20digit_e2e_reproduce.zip
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract
+        run: |
+          echo '5941785abf30e490246e952dbf5b6351c68c381c44409d066e4ea9e7051e224b  AA_20digit_e2e_reproduce.zip' | sha256sum -c
+          unzip -tq AA_20digit_e2e_reproduce.zip
+          mkdir -p extracted evidence
+          unzip -q AA_20digit_e2e_reproduce.zip -d extracted
+      - name: Install dependencies
+        run: |
+          python -m pip install numpy sympy==1.14.0
+          python --version
+          python -m pip freeze
+      - name: Audit archived results
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          python aa20_e2e_verify.py "$PWD/aa20_e2e_results.json" "$PWD/aa20_e2e_clean_results.json" | tee ../evidence/archived_audit.log
+      - name: Fresh source-only reproduction
+        working-directory: extracted
+        run: |
+          set -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/source_only"
+          find . -name '*.py' -exec cp --parents '{}' "$GITHUB_WORKSPACE/source_only/" ';'
+          cd "$GITHUB_WORKSPACE/source_only"
+          python aa20_e2e.py "$GITHUB_WORKSPACE/evidence/fresh_results.json" 3 | tee "$GITHUB_WORKSPACE/evidence/fresh_run.log"
+          python aa20_e2e_verify.py "$GITHUB_WORKSPACE/evidence/fresh_results.json" | tee "$GITHUB_WORKSPACE/evidence/fresh_audit.log"
+      - name: Publish audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aa-20digit-e2e-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
