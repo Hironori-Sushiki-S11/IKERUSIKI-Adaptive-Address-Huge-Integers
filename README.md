@@ -1,5 +1,24 @@
 # IKERUSIKI Adaptive Address — Finite Identification of Huge Integers
 
+## Verification & Architecture Quick Index（一次証跡・二層アーキテクチャ要約）
+
+### Primary Evidence Links
+
+- **Two-Tier Architecture Specification (EN)** — [docs/PURE_AA_ARCHITECTURE_EN.md](docs/PURE_AA_ARCHITECTURE_EN.md)
+- **Round 10 Minimal Axiom Archive (100-digit)** — [archives/AA_single_string_10.zip](archives/AA_single_string_10.zip)
+- **Research Audit & Boundary Log (Rounds 01–09)** — [docs/AUDIT_01_09.md](docs/AUDIT_01_09.md)
+- **Checksums & Automated CI** — [SHA256SUMS](SHA256SUMS) / [.github/workflows/aa-reproduction.yml](.github/workflows/aa-reproduction.yml)
+
+### At-a-Glance Verified Summary
+
+| Scope | Verified results |
+|---|---|
+| **Tier 1 · 1-String Minimal Axiom** (Round 10) | Across 40, 70 and 100 digits, each single-string model (base 2 or 3) reconstructed **120/120 inputs** and separated **60/60 mirror pairs** with **zero errors**. |
+| **Tier 2 · 5-String IKERU TABLE** (Rounds 01–06 & 10) | On the same 100-digit samples, five strings used **85.67% fewer observation calls** and **49.53% fewer string evaluations** than the base-2 model (Round 10). Round 03 reconstructed **80/80 inputs** at 40–70 digits. Round 06 resolved **69,120/69,120 blocks**, including 69,097 immediately and 23 with one extra read each. |
+| **Scope Boundary** | Round 08 records a legacy comparison. Pure AA acceptance criteria exclude factor recovery. |
+
+---
+
 English | [日本語](README.ja.md)
 
 ## Pure AA (Rounds 01–06 and 10) — Reconstruction and phase collisions
