@@ -1,0 +1,27 @@
+64-bit guard min/max 76703917991384325768 1157720605300766916822
+(20, 'guard') completed 20 median seconds per input 0.0125
+0 {'generated': 163840, 'rows_processed': 93738, 'hit_width_24': 18, 'hit_width_32': 1, 'hit_width_40': 1}
+(30, 'guard') completed 20 median seconds per input 1.0246
+0 {'generated': 163840, 'rows_processed': 491520, 'transitions': 1310720, 'observations': 45259, 'batch_gcd': 378, 'square_initial': 44784, 'axis_11': 378, 'axis_13': 378, 'axis_17': 374, 'square_retained': 6625, 'square_checks': 6625}
+1 {'rows': 327680, 'smooth_or_square': 1019, 'relations': 1217, 'paired': 198, 'xor': 186, 'rank': 1213, 'partial_keys': 326265, 'dependencies': 4, 'trivial_dependencies': 4}
+2 {'generated': 1245184, 'processed': 1052592, 'smooth_or_square': 4671, 'relations': 7410, 'paired': 2739, 'xor': 36147, 'dependencies': 126, 'trivial_dependencies': 106, 'cross_k_pairs': 715, 'rank': 7284, 'union_width': 8985, 'partial_keys': 1042443}
+(40, 'hybrid') completed 0 median seconds per input 4.7267
+0 {'generated': 163840, 'rows_processed': 491520, 'transitions': 1310720, 'observations': 43509, 'batch_gcd': 364, 'square_initial': 43023, 'axis_11': 364, 'axis_13': 364, 'axis_17': 362, 'square_retained': 6545, 'square_checks': 6545}
+1 {'rows': 327680, 'partial_keys': 327662, 'smooth_or_square': 18, 'relations': 18, 'rank': 18}
+2 {'guard_bypass': 160, 'generated': 5242880, 'extra': 40, 'phase_rows': 20480, 'phase_over64': 19468, 'processed': 5242880, 'smooth_or_square': 497, 'relations': 567, 'rank': 567, 'union_width': 13309, 'partial_keys': 5242243, 'paired': 70, 'cross_k_pairs': 51, 'xor': 20}
+(40, 'wide') completed 0 median seconds per input 3.7128
+0 {'generated': 163840, 'rows_processed': 491520, 'transitions': 1310720, 'observations': 43509, 'batch_gcd': 364, 'square_initial': 43023, 'axis_11': 364, 'axis_13': 364, 'axis_17': 362, 'square_retained': 6545, 'square_checks': 6545}
+1 {'rows': 327680, 'partial_keys': 327662, 'smooth_or_square': 18, 'relations': 18, 'rank': 18}
+2 {'guard_bypass': 160, 'generated': 5242880, 'processed': 5242880, 'smooth_or_square': 497, 'relations': 567, 'rank': 567, 'union_width': 13309, 'partial_keys': 5242243, 'paired': 70, 'cross_k_pairs': 51, 'xor': 20}
+pass 1 [655360, 93, 93, 0, 6]
+pass 2 [1310720, 163, 163, 0, 13]
+pass 3 [1966080, 231, 231, 0, 20]
+pass 4 [2621440, 293, 293, 0, 28]
+pass 5 [3276800, 366, 366, 0, 35]
+pass 6 [3932160, 423, 423, 0, 45]
+pass 7 [4587520, 507, 507, 0, 59]
+pass 8 [5242880, 567, 567, 0, 70]
+end 30 {'samples': 2560, 'extra': 3, 'square': 0, 'direct_hits': 0}
+end 40 {'samples': 2560, 'extra': 7, 'square': 0, 'direct_hits': 0}
+direct_all 30 {'count': 1052592, 'gcd_hits': 0, 'square_candidates': 0, 'square_hits': 0}
+direct_all 40 {'count': 5242880, 'gcd_hits': 0, 'square_candidates': 0, 'square_hits': 0}

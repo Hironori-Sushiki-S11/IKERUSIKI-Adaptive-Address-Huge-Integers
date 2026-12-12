@@ -2,6 +2,40 @@
 
 [English](README.md) | 日本語
 
+## 2026年12月13日　5弦AAと30桁までの先行公開
+
+**AAの合格基準から素因数分解と半素数の因子確定を除外します。** [独立した5弦検証](pure-aa/)では衝突分離、同一性の保持、観測費用を測ります。Python 3.10以上で `python pure-aa/check.py` を実行できます。
+
+過去の応用試験では、保存版と標準Python移植版の共通標本で**20桁20/20件、30桁20/20件**を完全確定し、誤判定0件。30桁の処理観測1,052,592件、成立7,410本、独立7,284本、従属126本、非自明分離20件。40桁の任意精度版は予算内で0/20件でした。
+
+[第1〜9回監査・構造転換宣言](docs/AUDIT_01_09.md) · [第8回実測ログ](docs/ROUND_08_LOG.txt) · [SHA-256全桁](archives/SHA256SUMS)
+
+第3回は80/80件復元、80/80組分離、追加照会41.21%減。第6回は単独照会から43.86〜43.99%減。4乗数連結では69,120ブロック中69,097を追加照会なしで一意化し、残る23も各1回で一致しました。削減率の比較条件は各回で異なります。
+
+## Archives
+
+| ZIP | Digits / 桁 | Scope / 内容 | SHA-256 |
+|---|---|---|---|
+| [AA_20digit_e2e_reproduce.zip](archives/AA_20digit_e2e_reproduce.zip) | 20 | Original benchmark · 原版 100/100 | [5941785abf30](archives/SHA256SUMS#L1) |
+| [AA_25_30_early_gate_reproduce.zip](archives/AA_25_30_early_gate_reproduce.zip) | 25, 30 | Original benchmark · 原版 各40/40 | [441949fe75b8](archives/SHA256SUMS#L2) |
+| [AA_08_pipeline.zip](archives/AA_08_pipeline.zip) | 20, 30, 40 | 08 · Standard Python replay · 完全確定の再現と停止ログ | [07e2099f65f9](archives/SHA256SUMS#L3) |
+| [AA_chord_2310.zip](archives/AA_chord_2310.zip) | 40 | 01 · Chord symmetry · 5弦強度と遷移 | [0572869bfa9a](archives/SHA256SUMS#L4) |
+| [AA_series_2310.zip](archives/AA_series_2310.zip) | 40 | 02 · Time series and power · 余縄遷移と位相 | [e8c38e320e4e](archives/SHA256SUMS#L5) |
+| [AA_multilevel_03.zip](archives/AA_multilevel_03.zip) | 40–70 | 03 · Adaptive reconstruction · 多階層復元と衝突分離 | [9166db5f66e5](archives/SHA256SUMS#L6) |
+| [AA_5strings_04.zip](archives/AA_5strings_04.zip) | 20, 30, 40 | 04 · Layer comparison · 階層別比較 | [ec3f1ea68529](archives/SHA256SUMS#L7) |
+| [AA_5strings_05.zip](archives/AA_5strings_05.zip) | 20, 30, 40 | 05 · Quadratic series · 非線形系列 | [ddd9ef61613e](archives/SHA256SUMS#L8) |
+| [AA_5strings_06.zip](archives/AA_5strings_06.zip) | 20, 30, 40 | 06 · Four multipliers · 4乗数連結と二階層 | [5c7587393677](archives/SHA256SUMS#L9) |
+| [AA_07_rank_audit.zip](archives/AA_07_rank_audit.zip) | 20, 30, 40 | 07 · Rank audit · 関係行の監査 | [64296546528e](archives/SHA256SUMS#L10) |
+| [AA_09_selection.zip](archives/AA_09_selection.zip) | 20, 30, 40 | 09 · Adaptive vs fixed · 自律選択と一様観測 | [d1aefb157625](archives/SHA256SUMS#L11) |
+
+リポジトリ直下での照合
+
+```sh
+sha256sum -c archives/SHA256SUMS
+```
+
+---
+
 実施日：2026-09-09。既存成果の公開・外部検証フェーズからの新たな適用実験。
 本リポジトリでは、超巨大数の有限識別実験のコード・実行結果・検証記録・再現手順を公開しています。
 

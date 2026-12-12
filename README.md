@@ -2,6 +2,40 @@
 
 English | [日本語](README.ja.md)
 
+## 2026-12-13 · Five-axis AA and the 20/30-digit benchmark
+
+**Factorization is excluded from the acceptance criteria for Adaptive Address.** The [standalone phase tests](pure-aa/) measure collision separation, equality preservation and observation cost. Run `python pure-aa/check.py` with Python 3.10+.
+
+The standard-library replay matched the saved results on **20/20 inputs at 20 digits and 20/20 at 30 digits**. At 30 digits, 1,052,592 processed observations yielded 7,410 relations, 7,284 independent rows, 126 dependencies and 20 nontrivial splits. No output mismatched. At 40 digits, the arbitrary-precision replay completed 0/20 within its budget.
+
+[Audit and research decision (Japanese)](docs/AUDIT_01_09.md) · [Round 08 log](docs/ROUND_08_LOG.txt) · [Full SHA-256 manifest](archives/SHA256SUMS)
+
+Round 03 recovered 80/80 integers and separated 80/80 mirror pairs with 41.21% fewer **additional** observations. Round 06 reduced single-layer follow-up queries by 43.86–43.99% and resolved 69,097 of 69,120 blocks without another read. The remaining 23 took one read each. These measurements use different baselines.
+
+## Archives
+
+| ZIP | Digits / 桁 | Scope / 内容 | SHA-256 |
+|---|---|---|---|
+| [AA_20digit_e2e_reproduce.zip](archives/AA_20digit_e2e_reproduce.zip) | 20 | Original benchmark · 原版 100/100 | [5941785abf30](archives/SHA256SUMS#L1) |
+| [AA_25_30_early_gate_reproduce.zip](archives/AA_25_30_early_gate_reproduce.zip) | 25, 30 | Original benchmark · 原版 各40/40 | [441949fe75b8](archives/SHA256SUMS#L2) |
+| [AA_08_pipeline.zip](archives/AA_08_pipeline.zip) | 20, 30, 40 | 08 · Standard Python replay · 完全確定の再現と停止ログ | [07e2099f65f9](archives/SHA256SUMS#L3) |
+| [AA_chord_2310.zip](archives/AA_chord_2310.zip) | 40 | 01 · Chord symmetry · 5弦強度と遷移 | [0572869bfa9a](archives/SHA256SUMS#L4) |
+| [AA_series_2310.zip](archives/AA_series_2310.zip) | 40 | 02 · Time series and power · 余縄遷移と位相 | [e8c38e320e4e](archives/SHA256SUMS#L5) |
+| [AA_multilevel_03.zip](archives/AA_multilevel_03.zip) | 40–70 | 03 · Adaptive reconstruction · 多階層復元と衝突分離 | [9166db5f66e5](archives/SHA256SUMS#L6) |
+| [AA_5strings_04.zip](archives/AA_5strings_04.zip) | 20, 30, 40 | 04 · Layer comparison · 階層別比較 | [ec3f1ea68529](archives/SHA256SUMS#L7) |
+| [AA_5strings_05.zip](archives/AA_5strings_05.zip) | 20, 30, 40 | 05 · Quadratic series · 非線形系列 | [ddd9ef61613e](archives/SHA256SUMS#L8) |
+| [AA_5strings_06.zip](archives/AA_5strings_06.zip) | 20, 30, 40 | 06 · Four multipliers · 4乗数連結と二階層 | [5c7587393677](archives/SHA256SUMS#L9) |
+| [AA_07_rank_audit.zip](archives/AA_07_rank_audit.zip) | 20, 30, 40 | 07 · Rank audit · 関係行の監査 | [64296546528e](archives/SHA256SUMS#L10) |
+| [AA_09_selection.zip](archives/AA_09_selection.zip) | 20, 30, 40 | 09 · Adaptive vs fixed · 自律選択と一様観測 | [d1aefb157625](archives/SHA256SUMS#L11) |
+
+From the repository root
+
+```sh
+sha256sum -c archives/SHA256SUMS
+```
+
+---
+
 Experiment date: 2026-09-09. This is a new application extending the existing work in its publication and external validation phase.
 This repository publishes the code, execution results, validation records, and reproduction instructions for finite identification of huge integers.
 

@@ -1,0 +1,2 @@
+03: 80 exact, 80 mirror pairs separated, 80 equal controls, 776/1320 extra reads
+06: 69097 resolved immediately, 23 with one read, 0 mismatches
