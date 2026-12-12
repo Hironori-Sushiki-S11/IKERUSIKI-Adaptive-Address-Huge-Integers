@@ -3,7 +3,7 @@
 2026-12-10 JST. Research objective: AA autonomously selects subsequent observations from retained information. This experiment changes the scheduling of an existing continued-fraction observation route, not its mathematical evidence or a claim of a new factoring theorem.
 
 ## Method
-Archive: AA_prime_certificates.zip (SHA-256 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe).
+Archive: [AA_prime_certificates.zip](../../archives/AA_prime_certificates.zip) (SHA-256 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe).
 Use Python 3 and SymPy 1.14.0. Extract archive, copy stream_select_audit.py into the extracted root, run python stream_select_audit.py. The script uses original raw(N) with only probe replaced. It preserves initial 256-step selection, then tests subsequent selected observations as the recurrence state is generated and stops at the first exact nontrivial hit, returning it to recursive identification. Compare with original 4096-step batch. Alternate AA arm order per input; one timed pass, same reference pair reconstruction, reset SymPy factor cache. Reference not passed into solver. No Fourier transform used.
 
 | Digits / count | Batch transitions | Stream transitions | Batch ms | Stream ms | SymPy ms | Complete both | Wrong both | Lost / gained |

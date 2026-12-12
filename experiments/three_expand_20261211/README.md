@@ -3,9 +3,9 @@
 2026-12-11 JST. AA is the research object: reuse retained structural information, select observation directions and update addresses. Factor recovery and mathematical primality certificates are measured application endpoints.
 
 ## Reproduction archive
-Required root files:
-- AA_prime_certificates.zip: SHA-256 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe (already public).
-- AA_three_expand_reproduce.zip: SHA-256 373fc29c3f75efee251d0e7d0b6ac276d96876429cec86c9f5d060969ad06346, 115151 bytes, eight entries (original archive locally checked; publication is not claimed until the root file exists).
+Required files in [archives/](../../archives/):
+- [AA_prime_certificates.zip](../../archives/AA_prime_certificates.zip): SHA-256 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe (already public).
+- [AA_three_expand_reproduce.zip](../../archives/AA_three_expand_reproduce.zip): SHA-256 373fc29c3f75efee251d0e7d0b6ac276d96876429cec86c9f5d060969ad06346, 115151 bytes, eight entries.
 
 Extract both archives into a writable directory on Linux, with Python 3.12, NumPy and SymPy 1.14.0. Keep assertions enabled. Use absolute paths:
 ```sh

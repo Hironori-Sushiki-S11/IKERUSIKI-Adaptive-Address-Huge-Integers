@@ -2,17 +2,33 @@
 
 English | [日本語](README.ja.md)
 
-## 2026-12-13 · Five-axis AA and the 20/30-digit benchmark
+## Pure AA (Rounds 01–06) — Reconstruction and phase collisions
 
-**Factorization is excluded from the acceptance criteria for Adaptive Address.** The [standalone phase tests](pure-aa/) measure collision separation, equality preservation and observation cost. Run `python pure-aa/check.py` with Python 3.10+.
+[Pure AA](pure-aa/) evaluates hierarchical reconstruction, collision separation and observation savings with five axes $M=\{2,3,5,7,11\}$ and period $L=2310$. **Factor recovery is excluded from the acceptance criteria.**
 
-The standard-library replay matched the saved results on **20/20 inputs at 20 digits and 20/20 at 30 digits**. At 30 digits, 1,052,592 processed observations yielded 7,410 relations, 7,284 independent rows, 126 dependencies and 20 nontrivial splits. No output mismatched. At 40 digits, the arbitrary-precision replay completed 0/20 within its budget.
+- **Round 03 (40, 50, 60 and 70 digits)** recovered 80/80 integers, separated 80/80 mirror pairs and kept all 80 equal controls together. Additional reads after the initial scan fell from 1,320 to 776, a **41.21% reduction**.
+- **Round 06 (20, 30 and 40 digits)** uniquely resolved 69,097 of 69,120 nonlinear blocks without further reads. One read resolved each remaining block, with zero mismatches. A separate comparison of joint and single-layer queries measured savings of 43.86–43.99%.
 
-[Audit and research decision (Japanese)](docs/AUDIT_01_09.md) · [Round 08 log](docs/ROUND_08_LOG.txt) · [Full SHA-256 manifest](archives/SHA256SUMS)
+Run `python pure-aa/check.py` with Python 3.10+. [Check output](pure-aa/CHECK.txt) · [Audit and research decision (Japanese)](docs/AUDIT_01_09.md)
 
-Round 03 recovered 80/80 integers and separated 80/80 mirror pairs with 41.21% fewer **additional** observations. Round 06 reduced single-layer follow-up queries by 43.86–43.99% and resolved 69,097 of 69,120 blocks without another read. The remaining 23 took one read each. These measurements use different baselines.
+## Legacy / Round-08 Pipeline — Factor recovery benchmark
+
+This [application benchmark](experiments/) used relation ranks and dependencies to test factor recovery. The saved and replayed results agreed on 20/20 inputs at 20 digits and 20/20 at 30 digits. At 30 digits the expansion stage processed 1,052,592 observations, yielding 7,410 relations, 7,284 independent rows, 126 dependencies and 20 nontrivial splits.
+
+**The 40-digit result of 0/20 applies only to factor recovery in Round 08.** The two runs stopped under different conditions.
+
+1. All 20 inputs failed the saved implementation’s signed 64-bit check $2\lfloor\sqrt{kN}\rfloor < 2^{63}$ before expansion.
+2. The arbitrary-precision replay used the full budget of 5,242,880 observations across 20 inputs. All 567 relations were independent, leaving zero dependent rows when the run ended.
+
+Neither stopping condition establishes a limit on Pure AA reconstruction or phase separation. [Round 08 log](docs/ROUND_08_LOG.txt)
+
+## License
+
+The software and accompanying documentation are available under the [MIT License](LICENSE). Separately stated licenses and third-party notices remain in effect.
 
 ## Archives
+
+[archives/](archives/) · [SHA-256](archives/SHA256SUMS)
 
 | ZIP | Digits / 桁 | Scope / 内容 | SHA-256 |
 |---|---|---|---|
@@ -27,6 +43,8 @@ Round 03 recovered 80/80 integers and separated 80/80 mirror pairs with 41.21% f
 | [AA_5strings_06.zip](archives/AA_5strings_06.zip) | 20, 30, 40 | 06 · Four multipliers · 4乗数連結と二階層 | [5c7587393677](archives/SHA256SUMS#L9) |
 | [AA_07_rank_audit.zip](archives/AA_07_rank_audit.zip) | 20, 30, 40 | 07 · Rank audit · 関係行の監査 | [64296546528e](archives/SHA256SUMS#L10) |
 | [AA_09_selection.zip](archives/AA_09_selection.zip) | 20, 30, 40 | 09 · Adaptive vs fixed · 自律選択と一様観測 | [d1aefb157625](archives/SHA256SUMS#L11) |
+| [AA_prime_certificates.zip](archives/AA_prime_certificates.zip) | 10, 12, 15 | Prime certificates · 素数証明 | [99d2bf38a12d](archives/SHA256SUMS#L12) |
+| [AA_three_expand_reproduce.zip](archives/AA_three_expand_reproduce.zip) | 20 | Three-direction expansion · 三方向拡張 | [373fc29c3f75](archives/SHA256SUMS#L13) |
 
 From the repository root
 
@@ -35,6 +53,8 @@ sha256sum -c archives/SHA256SUMS
 ```
 
 ---
+
+## Original experiment (2026-09-09)
 
 Experiment date: 2026-09-09. This is a new application extending the existing work in its publication and external validation phase.
 This repository publishes the code, execution results, validation records, and reproduction instructions for finite identification of huge integers.

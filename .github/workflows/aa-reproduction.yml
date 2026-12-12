@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - AA_prime_certificates.zip
+      - archives/AA_prime_certificates.zip
       - .github/workflows/aa-reproduction.yml
       - experiments/periodic_observation_20261210/aa_cold_audit.py
 permissions:
@@ -22,10 +22,10 @@ jobs:
           python-version: '3.12'
       - name: Verify archive and extract
         run: |
-          echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  AA_prime_certificates.zip' | sha256sum --check
-          unzip -tq AA_prime_certificates.zip
+          echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  archives/AA_prime_certificates.zip' | sha256sum --check
+          unzip -tq archives/AA_prime_certificates.zip
           mkdir -p evidence extracted
-          unzip -q AA_prime_certificates.zip -d extracted
+          unzip -q archives/AA_prime_certificates.zip -d extracted
           cp experiments/periodic_observation_20261210/aa_cold_audit.py extracted/
       - name: Install reference environment
         run: |

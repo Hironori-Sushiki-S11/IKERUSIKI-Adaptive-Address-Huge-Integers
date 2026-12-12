@@ -20,9 +20,9 @@ Method: adaptive group coverage to 512, recursive Pocklington and Lucas rank cer
 Stage median sums in ms: group 1.179, proof 264.009, observation generation 440.089, fixed axis choice 6.350, relation reduction 833.563, output 1.522. Median sums need not add to total. Next research direction: compare cost-aware rank/evidence gain from retained pilot observations against fixed controls on held-out inputs; 25/30-digit scaling remains untested.
 
 ## Archive and audit
-AA_20digit_e2e_reproduce.zip, 208242 bytes, 79 entries.
+[AA_20digit_e2e_reproduce.zip](../../archives/AA_20digit_e2e_reproduce.zip), 208242 bytes, 79 entries.
 SHA-256: 5941785abf30e490246e952dbf5b6351c68c381c44409d066e4ea9e7051e224b
 
 Includes self-contained Python sources, saved three-trial benchmark, separate source-only fresh extraction one-pass benchmark, verifier, logs and README. Source-only extraction completed 100/100 (AA 1570.918 ms, SymPy 2993.801 ms). Saved-output audit of both runs passed: 400 input trials and 880 top-level certificate records, including repeated trial records and small prime certificates, zero wrong. No predecessor result data was needed for execution.
 
-After ZIP upload to root, external CI will verify archive hash, audit saved results and perform fresh three-trial execution. Timings are not required to match; correctness assertions are required. External CI and third-party review have not yet been completed for this new package.
+The archive workflow is configured to verify archive hash, audit saved results and perform fresh three-trial execution. Timings are not required to match; correctness assertions are required. External CI and third-party review have not yet been completed for this new package.

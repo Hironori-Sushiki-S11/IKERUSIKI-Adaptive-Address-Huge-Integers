@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - AA_three_expand_reproduce.zip
-      - AA_prime_certificates.zip
+      - archives/AA_three_expand_reproduce.zip
+      - archives/AA_prime_certificates.zip
 permissions:
   contents: read
 jobs:
@@ -21,13 +21,13 @@ jobs:
           python-version: '3.12'
       - name: Verify and extract original archives
         run: |
-          echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  AA_prime_certificates.zip' | sha256sum -c
-          echo '373fc29c3f75efee251d0e7d0b6ac276d96876429cec86c9f5d060969ad06346  AA_three_expand_reproduce.zip' | sha256sum -c
-          unzip -tq AA_prime_certificates.zip
-          unzip -tq AA_three_expand_reproduce.zip
+          echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  archives/AA_prime_certificates.zip' | sha256sum -c
+          echo '373fc29c3f75efee251d0e7d0b6ac276d96876429cec86c9f5d060969ad06346  archives/AA_three_expand_reproduce.zip' | sha256sum -c
+          unzip -tq archives/AA_prime_certificates.zip
+          unzip -tq archives/AA_three_expand_reproduce.zip
           mkdir -p extracted evidence
-          unzip -q AA_prime_certificates.zip -d extracted
-          unzip -oq AA_three_expand_reproduce.zip -d extracted
+          unzip -q archives/AA_prime_certificates.zip -d extracted
+          unzip -oq archives/AA_three_expand_reproduce.zip -d extracted
           cp extracted/aa_three_expand_results.json evidence/archived_audited.json
       - name: Install dependencies
         run: |

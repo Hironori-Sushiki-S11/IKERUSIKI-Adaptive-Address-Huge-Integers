@@ -5,14 +5,14 @@
 ## Fourier distinction
 A static inspection of seven public Python/JavaScript source files at parent commit d2c74dd4a74def9a691cf98f0cfbd5ca6b04bafc and five recovered local reproduction archives found no explicit Fourier/DFT/FFT implementation or invocation in the inspected source files. The phase-interference and common-witness stages instead use exact modular conditions, phase-support masks, bounded joint feasibility and adaptive Select. A periodic support mask is not itself a Fourier transform. No Fourier-specific performance contribution is claimed.
 
-## Recovered evidence (local archives, not yet publicly uploaded)
+## Recovered evidence (published archives are linked)
 | Archive | SHA-256 | Source files inspected |
 |---|---|---:|
 | aa_phase_interference_reproduce.zip | b913e42ffe368392a2d29e31b80b547040d605e6d51462f49c662ad04e0c6527 | 53 |
 | aa_joint_fast_reproduce.zip | 933a1dbebd34ae5eaf961efcf1867be839969bd3801251596603022a122a57bd | 61 |
 | AA_cf_select_42.zip | b4305b6df8d9c8a83e180c17c9e56b89c38f662f1b14a0ce58a8b3bee6020ce6 | 63 |
 | AA_transfer_10_12.zip | 17eaaf1fd8d49b9b8cc23e632658c691ee222b171d1826cf7dc8043f35c609fd | 65 |
-| AA_prime_certificates.zip | 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe | 66 |
+| [AA_prime_certificates.zip](../../archives/AA_prime_certificates.zip) | 99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe | 66 |
 
 Archives overlap and inherit prior stages. Counts are not independent experiments. The latest archive includes certificate_bench.py, transfer.py, certificate_results.json, transfer_results.json and instructions. README_CERT.txt specifies Python 3.12-compatible execution with SymPy 1.14.0 for reference/audit; run python certificate_bench.py with assertions enabled.
 
