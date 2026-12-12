@@ -45,6 +45,7 @@ The software and accompanying documentation are available under the [MIT License
 | [AA_09_selection.zip](archives/AA_09_selection.zip) | 20, 30, 40 | 09 · Adaptive vs fixed · 自律選択と一様観測 | [d1aefb157625](archives/SHA256SUMS#L11) |
 | [AA_prime_certificates.zip](archives/AA_prime_certificates.zip) | 10, 12, 15 | Prime certificates · 素数証明 | [99d2bf38a12d](archives/SHA256SUMS#L12) |
 | [AA_three_expand_reproduce.zip](archives/AA_three_expand_reproduce.zip) | 20 | Three-direction expansion · 三方向拡張 | [373fc29c3f75](archives/SHA256SUMS#L13) |
+| [AA_single_string_10.zip](archives/AA_single_string_10.zip) | 40, 70, 100 | 10 · Single-string vs five-string · 単弦最小構成と5弦比較 | [6570debb5b5e](archives/SHA256SUMS#L14) |
 
 From the repository root
 

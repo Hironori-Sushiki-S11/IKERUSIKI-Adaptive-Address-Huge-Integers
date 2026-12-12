@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - archives/AA_single_string_10.zip
+      - SHA256SUMS
+      - SHA256SUMS.txt
+      - archives/SHA256SUMS
       - archives/AA_prime_certificates.zip
       - .github/workflows/aa-reproduction.yml
       - experiments/periodic_observation_20261210/aa_cold_audit.py
@@ -20,6 +24,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify and replay Round 10 with standard Python
+        run: |
+          set -eu
+          cmp SHA256SUMS SHA256SUMS.txt
+          sha256sum -c SHA256SUMS
+          sha256sum -c archives/SHA256SUMS
+          unzip -tq archives/AA_single_string_10.zip
+          unzip -q archives/AA_single_string_10.zip -d round10
+          cd round10
+          sha256sum -c SHA256SUMS
+          rm samples.csv summary.csv runs.csv audit.log
+          python reproduce.py
+          sha256sum -c SHA256SUMS
       - name: Verify archive and extract
         run: |
           echo '99d2bf38a12dd01651411451d8a1dcfe18e598a071cfbf4210489c4d482feefe  archives/AA_prime_certificates.zip' | sha256sum --check
