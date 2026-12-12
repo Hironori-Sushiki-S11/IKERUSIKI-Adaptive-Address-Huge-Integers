@@ -2,12 +2,15 @@
 
 English | [日本語](README.ja.md)
 
-## Pure AA (Rounds 01–06) — Reconstruction and phase collisions
+## Pure AA (Rounds 01–06 and 10) — Reconstruction and phase collisions
+
+[English architecture specification and benchmark index for Rounds 01–10](docs/PURE_AA_ARCHITECTURE_EN.md)
 
 [Pure AA](pure-aa/) evaluates hierarchical reconstruction, collision separation and observation savings with five axes $M=\{2,3,5,7,11\}$ and period $L=2310$. **Factor recovery is excluded from the acceptance criteria.**
 
 - **Round 03 (40, 50, 60 and 70 digits)** recovered 80/80 integers, separated 80/80 mirror pairs and kept all 80 equal controls together. Additional reads after the initial scan fell from 1,320 to 776, a **41.21% reduction**.
 - **Round 06 (20, 30 and 40 digits)** uniquely resolved 69,097 of 69,120 nonlinear blocks without further reads. One read resolved each remaining block, with zero mismatches. A separate comparison of joint and single-layer queries measured savings of 43.86–43.99%.
+- **Round 10 (40, 70 and 100 digits)** reconstructed 120/120 inputs and separated 60/60 mirror pairs per model. Five strings saved 85.62%–85.67% of calls and 49.46%–49.53% of string evaluations relative to one binary string.
 
 Run `python pure-aa/check.py` with Python 3.10+. [Check output](pure-aa/CHECK.txt) · [Audit and research decision (Japanese)](docs/AUDIT_01_09.md)
 
