@@ -4,6 +4,8 @@
 
 ### Primary Evidence Links
 
+- **IKERU TABLE · 200 million decimal digits** — [Benchmark and limits](docs/IKERU_TABLE_200M.md) · [Replay ZIP](archives/AA_200M.zip). One original and one mirror separated. The new decoder used 184,008 fewer calls (0.202%) than the previous version on the same input. Timing ranges overlap.
+
 - **Two-Tier Architecture Specification (EN)** — [docs/PURE_AA_ARCHITECTURE_EN.md](docs/PURE_AA_ARCHITECTURE_EN.md)
 - **Round 10 Minimal Axiom Archive (100-digit)** — [archives/AA_single_string_10.zip](archives/AA_single_string_10.zip)
 - **Research Audit & Boundary Log (Rounds 01–09)** — [docs/AUDIT_01_09.md](docs/AUDIT_01_09.md)
