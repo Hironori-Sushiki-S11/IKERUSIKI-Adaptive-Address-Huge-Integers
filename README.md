@@ -4,6 +4,8 @@
 
 ### Primary Evidence Links
 
+- **AA Medium 04 · 200 million decimal digits** — [Results and scope](docs/AA_Medium_04.md) · [Raw timings](experiments/AA_Medium_04/matched.csv) · [Replay ZIP](archives/AA_Medium_04.zip). Median decoder time was **0.877 s** across six runs of one preconverted input, 34.5% shorter than Medium 01. The Medium 03 observation trace was preserved. Decimal conversion is excluded.
+
 - **IKERU TABLE · 200 million decimal digits** — [Benchmark and limits](docs/IKERU_TABLE_200M.md) · [Replay ZIP](archives/AA_200M.zip). One original and one mirror separated. The new decoder used 184,008 fewer calls (0.202%) than the previous version on the same input. Timing ranges overlap.
 
 - **Two-Tier Architecture Specification (EN)** — [docs/PURE_AA_ARCHITECTURE_EN.md](docs/PURE_AA_ARCHITECTURE_EN.md)
