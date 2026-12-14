@@ -4,7 +4,7 @@
 
 ### Preprint and citation
 
-Hironori Sushiki (2026). *The Number-Theoretic Medium Hypothesis in Adaptive Address: Mirror Classes and Deferred Sign Recovery.* Preprint v1.0. [PDF](papers/AA_Medium_v1.pdf) · [Full text](papers/AA_Medium_v1.md) · [日本語要旨](papers/AA_Medium_v1.ja.md) · [Citation metadata](CITATION.cff)
+Ikeru Hironori　蘇 博則 (2026). *The Number-Theoretic Medium Hypothesis in Adaptive Address: Mirror Classes and Deferred Sign Recovery.* Preprint v1.0. [PDF](papers/AA_Medium_v1.pdf) · [Full text](papers/AA_Medium_v1.md) · [日本語要旨](papers/AA_Medium_v1.ja.md) · [Citation metadata](CITATION.cff)
 
 ### Primary Evidence Links
 

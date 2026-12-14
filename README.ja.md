@@ -4,7 +4,7 @@
 
 ## 数論媒質仮説の論文と引用方法
 
-蘇 博則（Hironori Sushiki）「数論媒質仮説とAdaptive Address　鏡像による分類と符号の遅延確定」2026年12月15日、プレプリント第1版。
+Ikeru Hironori　蘇 博則「数論媒質仮説とAdaptive Address　鏡像による分類と符号の遅延確定」2026年12月15日、プレプリント第1版。
 
 [論文PDF（英語）](papers/AA_Medium_v1.pdf) · [日本語要旨](papers/AA_Medium_v1.ja.md) · [引用情報](CITATION.cff)
 

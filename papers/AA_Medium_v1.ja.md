@@ -1,6 +1,6 @@
 # 数論媒質仮説とAdaptive Address　鏡像による分類と符号の遅延確定
 
-蘇 博則（Hironori Sushiki）　2026年12月15日　プレプリント第1版・日本語要旨
+Ikeru Hironori　蘇 博則　2026年12月15日　プレプリント第1版・日本語要旨
 
 [英語論文 PDF](AA_Medium_v1.pdf) · [英語本文](AA_Medium_v1.md) · [実測データ](../experiments/AA_Medium_04/matched.csv) · [再現用ZIP](../archives/AA_Medium_04.zip)
 
