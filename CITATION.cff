@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below for the number-theoretic medium hypothesis. For software results, also identify the archived implementation and commit used."
+type: software
+title: "IKERUSIKI Adaptive Address — Finite Identification of Huge Integers"
+authors:
+  - family-names: Sushiki
+    given-names: Hironori
+repository-code: "https://github.com/Hironori-Sushiki-S11/IKERUSIKI-Adaptive-Address-Huge-Integers"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "The Number-Theoretic Medium Hypothesis in Adaptive Address: Mirror Classes and Deferred Sign Recovery"
+  authors:
+    - family-names: Sushiki
+      given-names: Hironori
+  year: 2026
+  version: "1.0"
+  notes: "Preprint. First posted 15 December 2026."
+  url: "https://github.com/Hironori-Sushiki-S11/IKERUSIKI-Adaptive-Address-Huge-Integers/blob/main/papers/AA_Medium_v1.pdf"

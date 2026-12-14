@@ -2,6 +2,10 @@
 
 ## Verification & Architecture Quick Index（一次証跡・二層アーキテクチャ要約）
 
+### Preprint and citation
+
+Hironori Sushiki (2026). *The Number-Theoretic Medium Hypothesis in Adaptive Address: Mirror Classes and Deferred Sign Recovery.* Preprint v1.0. [PDF](papers/AA_Medium_v1.pdf) · [Full text](papers/AA_Medium_v1.md) · [日本語要旨](papers/AA_Medium_v1.ja.md) · [Citation metadata](CITATION.cff)
+
 ### Primary Evidence Links
 
 - **AA Medium 04 · 200 million decimal digits** — [Results and scope](docs/AA_Medium_04.md) · [Raw timings](experiments/AA_Medium_04/matched.csv) · [Replay ZIP](archives/AA_Medium_04.zip). Median decoder time was **0.877 s** across six runs of one preconverted input, 34.5% shorter than Medium 01. The Medium 03 observation trace was preserved. Decimal conversion is excluded.
