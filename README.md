@@ -1,12 +1,15 @@
 # IKERUSIKI Adaptive Address — Finite Identification of Huge Integers
 
-## AA、10億桁の整数を完全復元 ｜ 1 billion digits recovered exactly
-
 **AAは10億桁の整数の完全復元を達成した。これはRSA-896の因数分解記録である270桁を、桁数において約370万倍上回る。**
+
+[3億・5億・10億桁の検証結果](docs/AA_Medium04_1B.md) · [RSA-896の因数分解記録](https://saweis.net/posts/rsa-896)
+
+<details>
+<summary>English</summary>
 
 AA fully reconstructed a one-billion-digit integer. Its decimal digit count is approximately 3.7 million times that of the 270-digit integer factored in the RSA-896 challenge.
 
-[AAの全桁一致の検証結果](docs/AA_Medium04_1B.md) · [RSA-896の因数分解記録](https://saweis.net/posts/rsa-896)
+</details>
 
 ## Verification & Architecture Quick Index（一次証跡・二層アーキテクチャ要約）
 
@@ -16,7 +19,7 @@ Ikeru Hironori　蘇 博則 (2026). *The Number-Theoretic Medium Hypothesis in A
 
 ### Primary Evidence Links
 
-- **AA Medium 04 · 1 billion decimal digits / 10億桁の完全復元** — [3億・5億・10億桁の結果](docs/AA_Medium04_1B.md) · [Raw timings](experiments/AA_Medium04_1B/timings.csv) · [Replay ZIP](archives/AA_Medium04_1B.zip). All three decimal round trips matched exactly. The median decoder time for one preconverted 1-billion-digit input was **5.731 s** across six runs. This follow-up extends the preprint benchmark.
+- **AA Medium 04 · Follow-up benchmark** — [Raw timings](experiments/AA_Medium04_1B/timings.csv) · [Replay ZIP](archives/AA_Medium04_1B.zip). All three decimal round trips matched exactly. The median decoder time for one preconverted 1-billion-digit input was **5.731 s** across six runs. This follow-up extends the preprint benchmark.
 
 - **AA Medium 04 · 200 million decimal digits** — [Results and scope](docs/AA_Medium_04.md) · [Raw timings](experiments/AA_Medium_04/matched.csv) · [Replay ZIP](archives/AA_Medium_04.zip). Median decoder time was **0.877 s** across six runs of one preconverted input, 34.5% shorter than Medium 01. The Medium 03 observation trace was preserved. Decimal conversion is excluded.
 
