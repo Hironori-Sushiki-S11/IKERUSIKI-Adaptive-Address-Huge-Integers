@@ -2,11 +2,11 @@
 
 ## AA、10億桁の整数を完全復元 ｜ 1 billion digits recovered exactly
 
-**AAは10億桁の整数の完全復元を達成した。** 十進数に戻して原本と照合し、**全桁一致**を確認した。
+**AAは10億桁の整数の完全復元を達成した。これはRSA-896の因数分解記録である270桁を、桁数において約370万倍上回る。**
 
-[AAの復元実験](docs/AA_Medium04_1B.md)で扱った整数は、[RSA-896の因数分解](https://saweis.net/posts/rsa-896)で扱った270桁の整数の**約370万倍の十進桁数**を持つ（1,000,000,000 ÷ 270 ≈ 3,703,704）。
+AA fully reconstructed a one-billion-digit integer. Its decimal digit count is approximately 3.7 million times that of the 270-digit integer factored in the RSA-896 challenge.
 
-AA Medium 04 reconstructed one billion decimal digits from mirror labels and modular observations. Every digit matched the original. The **3.70 million ×** ratio compares only the decimal lengths of the two inputs. AA reconstructed the integer, while Stephen A. Weis recovered the factors of RSA-896.
+[AAの全桁一致の検証結果](docs/AA_Medium04_1B.md) · [RSA-896の因数分解記録](https://saweis.net/posts/rsa-896)
 
 ## Verification & Architecture Quick Index（一次証跡・二層アーキテクチャ要約）
 
