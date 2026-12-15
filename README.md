@@ -8,6 +8,8 @@ Ikeru Hironori　蘇 博則 (2026). *The Number-Theoretic Medium Hypothesis in A
 
 ### Primary Evidence Links
 
+- **AA Medium 04 · 1 billion decimal digits / 10億桁の完全復元** — [3億・5億・10億桁の結果](docs/AA_Medium04_1B.md) · [Raw timings](experiments/AA_Medium04_1B/timings.csv) · [Replay ZIP](archives/AA_Medium04_1B.zip). All three decimal round trips matched exactly. The median decoder time for one preconverted 1-billion-digit input was **5.731 s** across six runs. This follow-up extends the preprint benchmark.
+
 - **AA Medium 04 · 200 million decimal digits** — [Results and scope](docs/AA_Medium_04.md) · [Raw timings](experiments/AA_Medium_04/matched.csv) · [Replay ZIP](archives/AA_Medium_04.zip). Median decoder time was **0.877 s** across six runs of one preconverted input, 34.5% shorter than Medium 01. The Medium 03 observation trace was preserved. Decimal conversion is excluded.
 
 - **IKERU TABLE · 200 million decimal digits** — [Benchmark and limits](docs/IKERU_TABLE_200M.md) · [Replay ZIP](archives/AA_200M.zip). One original and one mirror separated. The new decoder used 184,008 fewer calls (0.202%) than the previous version on the same input. Timing ranges overlap.
