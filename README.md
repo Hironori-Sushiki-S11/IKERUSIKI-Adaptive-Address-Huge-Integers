@@ -1,5 +1,7 @@
 # IKERUSIKI Adaptive Address — Finite Identification of Huge Integers
 
+**[AAの本質と湧現の必然性](https://github.com/Hironori-Sushiki-S11/RSA-2048-Collapse-S11/blob/main/docs/AA_EMERGENCE_JA.md)**　現代が獲得したものと、その過程で失ったものをともに包摂するという根本命題を、蘇 博則の原文と三者の考察からたどります。
+
 **AAは10億桁の整数の完全復元を達成した。これはRSA-896の因数分解記録である270桁を、桁数において約370万倍上回る。**
 
 [3億・5億・10億桁の検証結果](docs/AA_Medium04_1B.md) · [RSA-896の因数分解記録](https://saweis.net/posts/rsa-896)
